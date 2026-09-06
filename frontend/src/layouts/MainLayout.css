@@ -1,0 +1,52 @@
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-lg) var(--space-md);
+}
+
+.sidebar-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: var(--space-lg);
+}
+
+.nav-section-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.nav-link {
+  display: block;
+  padding: var(--space-sm) var(--space-sm);
+  border-radius: 4px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.nav-link:hover {
+  background-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.nav-link.active {
+  background-color: var(--color-border);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.content {
+  flex: 1;
+  overflow-x: auto;
+}

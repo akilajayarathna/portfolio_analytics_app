@@ -1,52 +1,29 @@
-// frontend/src/App.jsx
-
-import { useState, useEffect } from "react";
-import axios from "axios";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import MainLayout from "./layouts/MainLayout";
+import TotalReturn from "./pages/insights/TotalReturn";
+import YearlyReturns from "./pages/insights/YearlyReturns";
+import Volatility from "./pages/insights/Volatility";
+import SharpeRatio from "./pages/insights/SharpeRatio";
+import MaxDrawdown from "./pages/insights/MaxDrawdown";
+import MovingAverage from "./pages/insights/MovingAverage";
+import "./index.css";
+import "./App.css";
 
 function App() {
-  const [returns, setReturns] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    axios.get("http://localhost:8000/insights/total-return")
-      .then((response) => {
-        setReturns(response.data);
-        setLoading(false);
-      })
-      .catch((error) => {
-        console.error("Failed to fetch data:", error);
-        setLoading(false);
-      });
-  }, []);
-
-  if (loading) {
-    return <p>Loading...</p>;
-  }
-
   return (
-    <div>
-      <h1>Total Return by Ticker</h1>
-      <table>
-        <thead>
-          <tr>
-            <th>Ticker</th>
-            <th>Starting Price</th>
-            <th>Ending Price</th>
-            <th>Total Return %</th>
-          </tr>
-        </thead>
-        <tbody>
-          {returns.map((row) => (
-            <tr key={row.ticker}>
-              <td>{row.ticker}</td>
-              <td>{row.starting_price}</td>
-              <td>{row.ending_price}</td>
-              <td>{row.total_return_pct}%</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<MainLayout />}>
+          <Route index element={<Navigate to="/insights/total-return" replace />} />
+          <Route path="insights/total-return" element={<TotalReturn />} />
+          <Route path="insights/yearly-returns" element={<YearlyReturns />} />
+          <Route path="insights/volatility" element={<Volatility />} />
+          <Route path="insights/sharpe-ratio" element={<SharpeRatio />} />
+          <Route path="insights/max-drawdown" element={<MaxDrawdown />} />
+          <Route path="insights/moving-average" element={<MovingAverage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
